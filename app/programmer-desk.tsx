@@ -46,7 +46,7 @@ export default function ProgrammerDesk({mobile,onMode}:{mobile:boolean;onMode:(m
   {[-1.65,1.65].map(x=><group key={x}>{[-.57,.57].map(z=><mesh key={z} position={[x,.57,z]} castShadow><boxGeometry args={[.075,1.12,.075]}/><meshStandardMaterial color="#243b47" metalness={.5} roughness={.45}/></mesh>)}<mesh position={[x,.08,0]}><boxGeometry args={[.12,.08,1.35]}/><meshStandardMaterial color="#243b47"/></mesh></group>)}
   <group onClick={select(0)}><Monitor position={[-.79,2.07,-.35]}/></group>
   <group onClick={select(1)}><Monitor position={[.93,2.07,-.32]} angle={-.17} terminal/></group>
-  <RoundedBox position={[-.12,1.239,.36]} args={[2.62,.018,.78]} radius={.045} receiveShadow><meshStandardMaterial color="#17323e" roughness={.95}/></RoundedBox>
+  <RoundedBox position={[-.12,1.228,.36]} args={[2.62,.004,.78]} radius={.0015} receiveShadow><meshStandardMaterial color="#17323e" roughness={.95}/></RoundedBox>
   <group position={[-.48,1.28,.36]} onClick={select(0)}><DeskKeyboard/></group>
   <group position={[.91,1.25,.41]} onClick={select(0)}><DeskMouse/></group>
   <group position={[1.3,.45,0]} onClick={select(2)}>
@@ -61,9 +61,5 @@ export default function ProgrammerDesk({mobile,onMode}:{mobile:boolean;onMode:(m
    <mesh position={[0,.117,0]} rotation={[-Math.PI/2,0,0]}><circleGeometry args={[.096,24]}/><meshStandardMaterial color="#172b32" roughness={.9}/></mesh>
    <mesh position={[.12,0,0]} rotation={[0,Math.PI/2,0]}><torusGeometry args={[.065,.018,8,20]}/><meshStandardMaterial color="#91a6ad"/></mesh>
   </group>
-  <mesh position={[1.67,1.25,-.52]}><cylinderGeometry args={[.16,.18,.04,24]}/><meshStandardMaterial color="#526d79" metalness={.5} roughness={.4}/></mesh>
-  <mesh position={[1.67,1.94,-.52]}><cylinderGeometry args={[.018,.018,1.38,12]}/><meshStandardMaterial color="#526d79" metalness={.5} roughness={.4}/></mesh>
-  <RoundedBox position={[1.42,2.62,-.49]} args={[.6,.055,.18]} radius={.02}><meshStandardMaterial color="#526d79" metalness={.5} roughness={.4}/></RoundedBox>
-  <mesh position={[1.42,2.589,-.49]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[.49,.12]}/><meshStandardMaterial color="#e4f5ff" emissive="#b4d8e8" emissiveIntensity={2}/></mesh>
  </group>;
 }
