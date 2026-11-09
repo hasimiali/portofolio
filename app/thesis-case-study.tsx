@@ -1,0 +1,22 @@
+import type { Lang } from "./content";
+
+export default function ThesisCaseStudy({lang}:{lang:Lang}){
+ const id=lang==="id";
+ return <section className="thesis-study" aria-label={id?"Hasil dan batasan penelitian":"Research results and limitations"}>
+  <h3>{id?"Hasil eksperimen yang dilaporkan":"Reported experimental results"}</h3>
+  <dl className="thesis-metrics">
+   <div><dt>R²</dt><dd>0.9934</dd></div>
+   <div><dt>MAE</dt><dd>2.7317 <small>ppm</small></dd></div>
+   <div><dt>MSE</dt><dd>10.9306 <small>ppm²</small></dd></div>
+  </dl>
+  <p>{id?"Evaluasi regresi LSTM pada sampel air terkontrol dengan kadar Pb 0, 50, dan 100 ppm. R² adalah koefisien determinasi, bukan persentase akurasi klasifikasi. Angka ini merupakan hasil yang dilaporkan dalam tugas akhir, bukan validasi independen.":"LSTM regression evaluated on controlled water samples at 0, 50, and 100 ppm Pb. R² is the coefficient of determination, not classification accuracy. These figures are reported in the thesis, not independently validated results."}</p>
+  <h3>{id?"Dari sinyal hingga citra udara":"From sensor signals to aerial imagery"}</h3>
+  <p>{id?"Sinyal cyclic voltammetry diproses dengan LSTM untuk estimasi kadar timbal. Subsistem citra membandingkan SIFT, ORB, dan AKAZE dengan BFMatcher serta FLANN, menggunakan RANSAC untuk estimasi homography. Dataset pemetaan terdiri dari 20 citra udara drone.":"Cyclic-voltammetry signals feed an LSTM model to estimate lead concentration. A separate imaging subsystem compares SIFT, ORB, and AKAZE with BFMatcher and FLANN, using RANSAC for homography estimation. The mapping dataset contains 20 aerial drone images."}</p>
+  <p>{id?"AKAZE + FLANN mencatat reprojection error rata-rata 1,33 piksel; AKAZE + BFMatcher mencatat waktu 1,978 detik per stitch pada pengujian dokumen. Pengujian penyimpanan Supabase berhasil pada 100 dari 100 request, dengan latensi rata-rata 141,35 ms. Hasil pengujian ini bukan jaminan uptime layanan.":"AKAZE + FLANN recorded a mean reprojection error of 1.33 pixels; AKAZE + BFMatcher took 1.978 seconds per stitch in the documented experiment. Supabase storage succeeded for 100 of 100 test requests with 141.35 ms mean latency. This test result is not a service-uptime guarantee."}</p>
+  <figure><img src="/images/projects/thesis/lstm-results.webp" alt={id?"Grafik hasil LSTM dari Gambar 4.5 tugas akhir":"LSTM results plot from thesis Figure 4.5"} loading="lazy"/><figcaption>{id?"Gambar 4.5 · Grafik asli dari tugas akhir, halaman cetak 44.":"Figure 4.5 · Original thesis plot, printed page 44."}</figcaption></figure>
+  <figure><img src="/images/projects/thesis/akaze-flann-stitching.webp" alt={id?"Hasil image stitching AKAZE dan FLANN dengan penanda error keselarasan dan artefak":"AKAZE and FLANN image-stitching result with alignment-error and artifact annotations"} loading="lazy"/><figcaption>{id?"Gambar 4.16 · AKAZE + FLANN tanpa batas keypoint, halaman cetak 57. Penanda evaluasi asli dipertahankan.":"Figure 4.16 · AKAZE + FLANN without a keypoint limit, printed page 57. Original evaluation annotations retained."}</figcaption></figure>
+  <h3>{id?"Batasan & langkah berikutnya":"Limitations & next steps"}</h3>
+  <p>{id?"Pengujian menggunakan air murni dengan variasi kadar timbal, belum mencakup air lingkungan dengan campuran logam lain. Model dapat menghasilkan prediksi negatif di sekitar 0 ppm; hasil ini tidak membuktikan kemampuan sertifikasi keamanan air minum. Stitching dapat gagal pada area homogen atau berpola berulang. Integrasi hasil deteksi timbal ke peta distribusi kualitas air masih merupakan pekerjaan lanjutan.":"Testing used pure water with varied lead concentrations, not environmental water containing mixed metals. Predictions can become negative near 0 ppm; these results do not establish suitability for drinking-water safety certification. Stitching can fail on homogeneous or repetitive surfaces. Integrating lead measurements into a spatial water-quality distribution map remains future work."}</p>
+  <p className="thesis-source">{id?"Sumber: Ali Hasyimi Assegaf, Tugas Akhir S1 Informatika ITS (2026), abstrak, Bab 4–5, Tabel 4.1, 4.3, 4.7–4.9. Judul: Rancang Bangun Sistem Deteksi Timbal dalam Air Menggunakan Algoritma Machine Learning dan Photogrammetry.":"Source: Ali Hasyimi Assegaf, ITS Informatics undergraduate thesis (2026), abstract, Chapters 4–5, Tables 4.1, 4.3, 4.7–4.9. Title: Design and Development of a Lead Detection System in Water Using Machine Learning Algorithms and Photogrammetry."}</p>
+ </section>;
+}

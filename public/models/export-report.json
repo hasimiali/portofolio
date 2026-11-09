@@ -1,0 +1,12 @@
+{
+  "station": {
+    "bytes": 1487792,
+    "meshes": 20,
+    "triangles": 42428
+  },
+  "rov": {
+    "bytes": 571380,
+    "meshes": 7,
+    "triangles": 18984
+  }
+}
