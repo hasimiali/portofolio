@@ -4,6 +4,7 @@ import { RoundedBox } from "@react-three/drei";
 import { useEffect, useMemo } from "react";
 import type { ThreeEvent } from "@react-three/fiber";
 import * as THREE from "three";
+import { DeskKeyboard, DeskMouse } from "./desk-peripherals";
 
 function Screen({terminal=false}:{terminal?:boolean}){
  const texture=useMemo(()=>{
@@ -45,12 +46,9 @@ export default function ProgrammerDesk({mobile,onMode}:{mobile:boolean;onMode:(m
   {[-1.65,1.65].map(x=><group key={x}>{[-.57,.57].map(z=><mesh key={z} position={[x,.57,z]} castShadow><boxGeometry args={[.075,1.12,.075]}/><meshStandardMaterial color="#243b47" metalness={.5} roughness={.45}/></mesh>)}<mesh position={[x,.08,0]}><boxGeometry args={[.12,.08,1.35]}/><meshStandardMaterial color="#243b47"/></mesh></group>)}
   <group onClick={select(0)}><Monitor position={[-.79,2.07,-.35]}/></group>
   <group onClick={select(1)}><Monitor position={[.93,2.07,-.32]} angle={-.17} terminal/></group>
-  <RoundedBox position={[-.25,1.239,.36]} args={[2.35,.018,.65]} radius={.045} receiveShadow><meshStandardMaterial color="#17323e" roughness={.95}/></RoundedBox>
-  <group position={[-.5,1.28,.36]} onClick={select(0)}>
-   <RoundedBox args={[1.35,.065,.43]} radius={.025} castShadow><meshStandardMaterial color="#253c48" roughness={.5}/></RoundedBox>
-   {Array.from({length:5},(_,row)=>Array.from({length:14},(_,col)=><mesh key={`${row}-${col}`} position={[-.60+col*.092,.042,-.16+row*.076]} castShadow><boxGeometry args={[.077,.025,.058]}/><meshStandardMaterial color={row===4?"#627781":"#9babb1"} roughness={.65}/></mesh>))}
-  </group>
-  <mesh position={[.64,1.3,.38]} scale={[.085,.045,.135]} castShadow><sphereGeometry args={[1,20,12]}/><meshStandardMaterial color="#9eaeb4" roughness={.45}/></mesh>
+  <RoundedBox position={[-.12,1.239,.36]} args={[2.62,.018,.78]} radius={.045} receiveShadow><meshStandardMaterial color="#17323e" roughness={.95}/></RoundedBox>
+  <group position={[-.48,1.28,.36]} onClick={select(0)}><DeskKeyboard/></group>
+  <group position={[.91,1.25,.41]} onClick={select(0)}><DeskMouse/></group>
   <group position={[1.3,.45,0]} onClick={select(2)}>
    <RoundedBox args={[.43,.82,.73]} radius={.035} castShadow><meshStandardMaterial color="#21343f" metalness={.3} roughness={.5}/></RoundedBox>
    <mesh position={[0,.30,.373]}><circleGeometry args={[.019,12]}/><meshBasicMaterial color="#98d6e3"/></mesh>
