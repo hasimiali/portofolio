@@ -1,24 +1,14 @@
 "use client";
 
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
-import { useGLTF, Environment, Lightformer } from "@react-three/drei";
+import { Environment, Lightformer } from "@react-three/drei";
 import { Suspense, useEffect, useMemo, useRef, type RefObject } from "react";
 import * as THREE from "three";
 import RovThrusters, { mixThrusters } from "./rov-thrusters";
 import RovBody from "./rov-body";
+import ProgrammerDesk from "./programmer-desk";
 
 export type SceneControls={mode:number;onMode:(n:number)=>void;paused:boolean;reduced:boolean;visible:boolean;reset:number;pointer:RefObject<{x:number;y:number}>;target:RefObject<{x:number;y:number}|null>;onInspect:()=>void;onReady:()=>void;onWaypoint:()=>void};
-
-function Station({controls,mobile}:{controls:SceneControls;mobile:boolean}){
- const {scene}=useGLTF("/models/station.glb");
- useEffect(()=>{scene.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=true;o.receiveShadow=true;}});},[scene]);
- function select(e:ThreeEvent<MouseEvent>){
-  const name=e.object.name;
-  const mode=name.startsWith("software")?0:name.startsWith("intelligence")?1:name.startsWith("embedded")?2:null;
-  if(mode!==null){e.stopPropagation();controls.onMode(mode);}
- }
- return <primitive object={scene} position={[mobile?3:5.1,-2,-.8]} rotation={[0,-.5,0]} scale={mobile?1.18:1.38} onClick={select}/>;
-}
 
 function Rov({controls,mobile}:{controls:SceneControls;mobile:boolean}){
  const group=useRef<THREE.Group>(null);
@@ -142,7 +132,7 @@ function World({controls}:{controls:SceneControls}){
   <Environment resolution={128} frames={1} environmentIntensity={.65}><Lightformer position={[-4,6,4]} scale={[8,5,1]} intensity={3} color="#d3e4e9"/><Lightformer position={[5,3,-4]} rotation={[0,Math.PI,0]} scale={[5,6,1]} intensity={2} color="#78b9bc"/></Environment>
   <mesh position={[0,0,1]} onClick={guide}><planeGeometry args={[80,40]}/><meshBasicMaterial transparent opacity={0} depthWrite={false}/></mesh>
   <group position={mobile?[0,-1.2,0]:[0,0,0]}>
-    <Station controls={controls} mobile={mobile}/><Rov controls={controls} mobile={mobile}/>
+     <ProgrammerDesk mobile={mobile} onMode={controls.onMode}/><Rov controls={controls} mobile={mobile}/>
   </group>
   <Seabed y={mobile?-3.22:-2.02} still={controls.paused||controls.reduced||!controls.visible}/>
   <WaterRays still={controls.paused||controls.reduced||!controls.visible}/>
