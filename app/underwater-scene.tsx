@@ -8,7 +8,7 @@ import RovThrusters, { mixThrusters } from "./rov-thrusters";
 import RovBody from "./rov-body";
 import ProgrammerDesk from "./programmer-desk";
 
-export type SceneControls={mode:number;onMode:(n:number)=>void;paused:boolean;reduced:boolean;visible:boolean;reset:number;pointer:RefObject<{x:number;y:number}>;target:RefObject<{x:number;y:number}|null>;onInspect:()=>void;onReady:()=>void;onWaypoint:()=>void};
+export type SceneControls={mode:number;onMode:(n:number)=>void;paused:boolean;reduced:boolean;visible:boolean;reset:number;pointer:RefObject<{x:number;y:number}>;target:RefObject<{x:number;y:number}|null>;onReady:()=>void};
 
 function Rov({controls,mobile}:{controls:SceneControls;mobile:boolean}){
  const group=useRef<THREE.Group>(null);
@@ -66,7 +66,7 @@ function Rov({controls,mobile}:{controls:SceneControls;mobile:boolean}){
    }
  });
  return <>
-  <group ref={group} position={[1.1,.7,1]} onClick={e=>{e.stopPropagation();controls.onInspect();}}><RovBody/><RovThrusters commands={commands}/></group>
+  <group ref={group} position={[1.1,.7,1]}><RovBody/><RovThrusters commands={commands}/></group>
  </>;
 }
 
@@ -121,7 +121,7 @@ function World({controls}:{controls:SceneControls}){
  useFrame((_,dt)=>{
   if(!controls.reduced&&!controls.paused&&controls.visible){camera.position.x=THREE.MathUtils.damp(camera.position.x,(mobile?1.8:0)+controls.pointer.current.x*.12,2,Math.min(dt,.05));camera.lookAt(mobile?1.8:0,mobile?1.8:0,0);}
  });
-  function guide(e:ThreeEvent<MouseEvent>){e.stopPropagation();if(controls.reduced)return;controls.target.current={x:THREE.MathUtils.clamp(e.point.x,-4.5,5),y:THREE.MathUtils.clamp(e.point.y+(mobile?1.2:0),-.65,2)};controls.onWaypoint();}
+  function guide(e:ThreeEvent<MouseEvent>){e.stopPropagation();if(controls.reduced)return;controls.target.current={x:THREE.MathUtils.clamp(e.point.x,-4.5,5),y:THREE.MathUtils.clamp(e.point.y+(mobile?1.2:0),-.65,2)};}
  return <>
    {/* Match optical depth to the portrait camera's longer viewing distance. */}
    <color attach="background" args={["#082b38"]}/><fogExp2 attach="fog" args={["#082b38",mobile?.034:.065]}/>
