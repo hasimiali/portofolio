@@ -1,4 +1,26 @@
 /* Contemporary editorial layer. Scene styling stays independent of page content. */
+/* Keep capabilities aligned and close the page in one continuous dark band. */
+.about-section .skills-heading{margin-top:40px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding-bottom:24px;border-bottom:1px solid #d3dce1}
+.about-section .skills-heading>.micro{color:#526773;font-size:12px}
+.about-section .skills-heading h3{margin:0;color:#243f4b}
+.about-section .skills-grid{padding-top:0}
+.about-section .skill-column{border:0;padding:28px 0 0}
+.about-section .skill-column ul{color:#526773}
+.about-section .skill-column h4{color:#243f4b}
+.footer-band{background:#092a35;color:#b8ccd5}
+.footer-band .footer{border-top:1px solid #ffffff24;padding-block:28px}
+.footer-band .footer>span{color:#b8ccd5}
+.footer-band .footer-brand{color:#f5f8fa}
+.footer-band .footer-brand span{color:#8eb8c5}
+.footer-band .footer>a:last-child{color:#d0dfe5}
+.footer-band .footer a:hover{color:#fff}
+.footer-band .footer>a:last-child{position:static;transform:none}
+.footer-band .footer>span{margin-left:0}
+@media(max-width:700px){.footer-band .footer>span{flex-basis:100%;max-width:none;margin:0;order:3}.footer-band .footer>a:last-child{margin-left:auto}}
+.contact-section h2 .serif{color:#b8d8e1}
+.contact-section .email-link{border-color:#ffffff30}
+.contact-section .email-link>svg{color:#b8d8e1}
+@media(max-width:700px){.about-section .skills-heading{margin-top:32px;padding-bottom:20px}.about-section .skill-column{padding:24px 0;border-bottom:1px solid #d3dce1}.about-section .skill-column:last-child{border-bottom:0;padding-bottom:0}.footer-band .footer{padding-block:24px}}
 /* Bridge the underwater hero into a distinct, full-width journey chapter. */
 #main{background:#fff}
 .ocean-hero .ocean-transition{position:relative;z-index:5;height:140px;pointer-events:none;background:linear-gradient(180deg,#edf4f600 0%,#edf4f61f 18%,#edf4f68c 52%,#edf4f6e6 80%,#edf4f6 100%)}
