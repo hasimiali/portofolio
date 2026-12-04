@@ -1,4 +1,5 @@
 /* Contemporary editorial layer. Scene styling stays independent of page content. */
+.contact-section{border-bottom:0}
 .footer-band .footer{border:0}
 .work-archive-link{display:flex;justify-content:flex-end;padding-top:28px}
 .work-archive-link a{display:inline-flex;align-items:center;gap:10px;color:#365d68;font-size:14px;text-decoration:none;padding:10px 0}
