@@ -23,7 +23,7 @@ export default function ProjectPage({project}:{project:Project}){
     {project.kind==="ml"&&<ThesisCaseStudy lang={lang}/>}
     <h2>{c.tech}</h2><div className="tags">{project.stack.map(s=><span key={s}>{s}</span>)}</div>
     <p className="project-page-note">{project.imageNote?.[lang]??c.concept}</p>
-    <div className="project-page-footer"><Link className="project-back" href="/#work"><ArrowLeft size={17}/>{lang==="en"?"All projects":"Semua proyek"}</Link><a className="button button-dark" href={`mailto:alihasyimiassaqaf@gmail.com?subject=${encodeURIComponent(`Let's talk about ${project.name}`)}`}>{c.contact}<ArrowUpRight size={15}/></a></div>
+     <div className="project-page-footer"><Link className="project-back" href="/projects/"><ArrowLeft size={17}/>{lang==="en"?"All projects":"Semua proyek"}</Link><a className="button button-dark" href={`mailto:alihasyimiassaqaf@gmail.com?subject=${encodeURIComponent(`Let's talk about ${project.name}`)}`}>{c.contact}<ArrowUpRight size={15}/></a></div>
    </div>
   </main>
  </div>;

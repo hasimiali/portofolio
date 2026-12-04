@@ -1,4 +1,14 @@
 /* Contemporary editorial layer. Scene styling stays independent of page content. */
+.footer-band .footer{border:0}
+.work-archive-link{display:flex;justify-content:flex-end;padding-top:28px}
+.work-archive-link a{display:inline-flex;align-items:center;gap:10px;color:#365d68;font-size:14px;text-decoration:none;padding:10px 0}
+.work-archive-link a:hover{text-decoration:underline;text-underline-offset:5px}
+.projects-archive .archive-content{padding-block:64px 80px}
+.archive-heading{max-width:720px;margin-bottom:40px}
+.archive-heading h1{font-size:clamp(38px,5vw,64px);font-weight:500;letter-spacing:-2px;line-height:1.1;margin:20px 0}
+.archive-heading>p{color:#526b77;font-size:17px;line-height:1.8}
+.projects-archive .archive-more-title{font-size:24px;letter-spacing:-.5px;margin:0 0 16px}
+@media(max-width:700px){.projects-archive .archive-content{padding-block:40px 56px}.archive-heading>p{font-size:15px}.work-archive-link{justify-content:flex-start}}
 /* Keep capabilities aligned and close the page in one continuous dark band. */
 .about-section .skills-heading{margin-top:40px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding-bottom:24px;border-bottom:1px solid #d3dce1}
 .about-section .skills-heading>.micro{color:#526773;font-size:12px}
@@ -8,7 +18,7 @@
 .about-section .skill-column ul{color:#526773}
 .about-section .skill-column h4{color:#243f4b}
 .footer-band{background:#092a35;color:#b8ccd5}
-.footer-band .footer{border-top:1px solid #ffffff24;padding-block:28px}
+.footer-band .footer{border:0;padding-block:28px}
 .footer-band .footer>span{color:#b8ccd5}
 .footer-band .footer-brand{color:#f5f8fa}
 .footer-band .footer-brand span{color:#8eb8c5}
