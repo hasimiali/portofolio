@@ -1,4 +1,5 @@
 /* Contemporary editorial layer. Scene styling stays independent of page content. */
+@media(max-width:700px){.about-section .skills-grid .skill-column{display:block;min-width:0}.about-section .skills-grid .skill-column h4{margin:0 0 14px}.about-section .skills-grid .skill-column ul{grid-column:auto;margin:0}}
 .contact-section{border-bottom:0}
 .footer-band .footer{border:0}
 .work-archive-link{display:flex;justify-content:flex-end;padding-top:28px}
