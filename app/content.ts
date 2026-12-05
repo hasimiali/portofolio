@@ -17,7 +17,8 @@ for (const project of projects) {
  project.image=detail.en.image;
  project.imageAlt={en:detail.en.alt,id:detail.id.alt};
  project.summary={en:detail.en.description,id:detail.id.description};
- project.overview={en:detail.en.overview,id:detail.id.overview};
+  project.overview={en:detail.en.overview,id:detail.id.overview};
+  project.imageNote={en:"Project mockup · some previews include illustrative or demo content.",id:"Mockup proyek · beberapa pratinjau memuat ilustrasi atau data demo."};
  if(slug==="juniper")project.status={en:"In development",id:"Dalam pengembangan"};
  if(slug==="walk-around-check")project.name="Walk Around Check";
 }
