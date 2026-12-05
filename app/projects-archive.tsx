@@ -16,7 +16,6 @@ export default function ProjectsArchive(){
   <main className="container archive-content"><div className="archive-heading"><span className="micro">{lang==="en"?"The project collection":"Kumpulan karya"}</span><h1>{lang==="en"?"All projects.":"Semua proyek."}</h1><p>{lang==="en"?"Applications, research, and experiments across software, machine learning, and embedded systems.":"Aplikasi, riset, dan eksperimen dalam software, machine learning, serta sistem embedded."}</p></div>
    <ProjectList items={projects} lang={lang}/>
    <aside className="more-card"><h2 className="archive-more-title">{c.more}</h2><div className="more-items">{moreWork.map(p=><details key={p.name}><summary><span><b>{p.name==="AI explorations"&&lang==="id"?"Eksplorasi AI":p.name}</b><small>{p.type[lang]}</small></span><span className="details-plus">+</span></summary><div className="more-detail"><p>{p.detail[lang]}</p><span>{p.tech}</span></div></details>)}</div></aside>
-   <p className="concept-note">{c.concept}</p>
   </main>
  </div>;
 }

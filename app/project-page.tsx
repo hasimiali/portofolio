@@ -22,7 +22,7 @@ export default function ProjectPage({project}:{project:Project}){
     {project.features.length>0&&<><h2>{c.contribution}</h2><ul className="project-contributions">{project.features.map((feature,i)=><li key={i}><Check size={16}/><span>{feature[lang]}</span></li>)}</ul></>}
     {project.kind==="ml"&&<ThesisCaseStudy lang={lang}/>}
     <h2>{c.tech}</h2><div className="tags">{project.stack.map(s=><span key={s}>{s}</span>)}</div>
-    <p className="project-page-note">{project.imageNote?.[lang]??c.concept}</p>
+     {project.imageNote&&<p className="project-page-note">{project.imageNote[lang]}</p>}
      <div className="project-page-footer"><Link className="project-back" href="/projects/"><ArrowLeft size={17}/>{lang==="en"?"All projects":"Semua proyek"}</Link><a className="button button-dark" href={`mailto:alihasyimiassaqaf@gmail.com?subject=${encodeURIComponent(`Let's talk about ${project.name}`)}`}>{c.contact}<ArrowUpRight size={15}/></a></div>
    </div>
   </main>
